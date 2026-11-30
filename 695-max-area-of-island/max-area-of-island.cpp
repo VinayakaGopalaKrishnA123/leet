@@ -1,31 +1,21 @@
 class Solution {
 public:
+    int f(vector<vector<int>> &grid,vector<vector<int>> &vis,int i,int j){
+        if(i<0 || i>=grid.size() || j<0 || j>=grid[0].size() || grid[i][j]==0 || vis[i][j]==1) return 0;
+        vis[i][j]=1;
+        return f(grid,vis,i+1,j)+f(grid,vis,i-1,j)+f(grid,vis,i,j+1)+f(grid,vis,i,j-1)+1;
+    }
     int maxAreaOfIsland(vector<vector<int>>& grid) {
-        int ans=0;
-        vector<vector<int>> v(grid.size(),vector<int> (grid[0].size(),0));
+        vector<vector<int>> vis(grid.size(),vector<int> (grid[0].size(),0));
+        int ans=INT_MIN;
         for(int i=0;i<grid.size();i++){
             for(int j=0;j<grid[i].size();j++){
-                int tans=0;
-                if(grid[i][j]==1 && v[i][j]==0){
-                    queue<vector<int>> q;
-                    q.push({i,j});
-                    v[i][j]=1;
-                    while(!q.empty()){
-                        // cout<<1<<'\n';
-                        vector<int> vv=q.front();
-                        tans++;
-                        q.pop();
-                        int ti=vv[0],tj=vv[1];
-                       
-                        if(ti>0 && grid[ti-1][tj]==1 && v[ti-1][tj]==0) {q.push({ti-1,tj}); v[ti-1][tj]=1;}
-                        if(tj>0 && grid[ti][tj-1]==1 && v[ti][tj-1]==0) {q.push({ti,tj-1}); v[ti][tj-1]=1;}
-                        if(ti<grid.size()-1 && grid[ti+1][tj]==1 && v[ti+1][tj]==0) {q.push({ti+1,tj}); v[ti+1][tj]=1;}
-                        if(tj<grid[ti].size()-1 && grid[ti][tj+1]==1 && v[ti][tj+1]==0) {q.push({ti,tj+1});v[ti][tj+1]=1;}
-                    }
+                if(grid[i][j]==1 && vis[i][j]==0){
+                    ans=max(ans,f(grid,vis,i,j));
                 }
-                ans=max(ans,tans);
             }
         }
+        if(ans==INT_MIN) return 0;
         return ans;
     }
 };
