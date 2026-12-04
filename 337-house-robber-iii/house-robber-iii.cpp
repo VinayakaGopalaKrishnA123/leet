@@ -11,25 +11,16 @@
  */
 class Solution {
 public:
-
-    pair<int,int> dfs(TreeNode* root) {
-        if (!root)
-            return {0, 0};
-
-        auto left = dfs(root->left);
-        auto right = dfs(root->right);
-
-        int rob = root->val + left.second + right.second;
-
-        int notRob =
-            max(left.first, left.second) +
-            max(right.first, right.second);
-
-        return {rob, notRob};
+    pair<int,int> rec(TreeNode* root){
+        if(root==NULL) return {0,0};
+        auto l=rec(root->left);
+        auto r=rec(root->right);
+        int rob=root->val+l.second+r.second;
+        int notrob=max(l.first,l.second)+max(r.first,r.second);
+        return {rob,notrob};
     }
-
     int rob(TreeNode* root) {
-        auto ans = dfs(root);
-        return max(ans.first, ans.second);
+        auto ans=rec(root);
+        return max(ans.first,ans.second);
     }
 };
