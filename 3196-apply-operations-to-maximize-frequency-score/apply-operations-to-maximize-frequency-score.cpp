@@ -13,7 +13,7 @@ public:
             while(i<=j && tk>k){
                 i++;
                 mid=(i+j)/2;
-                ls=ps[mid]-ps[i],rs=ps[j]-ps[mid],tk=((nums[mid]*(mid-1-i+1)-ls)+(rs)-(nums[mid]*(j-(mid+1)+1)));
+                ls=ps[mid]-ps[i],rs=ps[j+1]-ps[mid+1],tk=((nums[mid]*(mid-1-i+1)-ls)+(rs)-(nums[mid]*(j-(mid+1)+1)));
             }
             ans=max(ans,j-i+1);
             j++;
