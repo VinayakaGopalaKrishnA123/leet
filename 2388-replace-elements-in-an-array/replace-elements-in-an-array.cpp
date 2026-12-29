@@ -8,6 +8,7 @@ public:
         for(auto i:operations){
             nums[m[i[0]]]=i[1];
             m[i[1]]=m[i[0]];
+            m.erase(i[0]);
         }
         return nums;
     }
