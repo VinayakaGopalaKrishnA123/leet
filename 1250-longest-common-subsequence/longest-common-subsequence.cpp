@@ -1,16 +1,20 @@
 class Solution {
 public:
- 
-    int longestCommonSubsequence(string text1, string text2) {
-        vector<vector<int>> dp(text1.size()+1,vector<int> (text2.size()+1,0));
-        for(int i=text1.size()-1;i>=0;i--){
-            for(int j=text2.size()-1;j>=0;j--){
-                if(text1[i]==text2[j]){
-                    dp[i][j]=dp[i+1][j+1]+1;
-                }
-                dp[i][j]=max(dp[i][j],max(dp[i+1][j],dp[i][j+1]));
-            }
+    int f(string &text1,string &text2,int ind1,int ind2,vector<vector<int>> &dp){
+        if(ind1>=text1.size() || ind2>=text2.size()) return 0;
+        if(dp[ind1][ind2]!=-1) return dp[ind1][ind2];
+        int pick=0;
+        if(text1[ind1]==text2[ind2]){
+            pick=f(text1,text2,ind1+1,ind2+1,dp);
+            pick++;
+            return dp[ind1][ind2]=pick;
         }
-        return dp[0][0];
+        int b=f(text1,text2,ind1+1,ind2,dp);
+        int c=f(text1,text2,ind1,ind2+1,dp);
+        return dp[ind1][ind2]=max(b,c);
+    }
+    int longestCommonSubsequence(string text1, string text2) {
+        vector<vector<int>> dp(text1.size()+1,vector<int> (text2.size(),-1));
+        return f(text1,text2,0,0, dp);
     }
 };
